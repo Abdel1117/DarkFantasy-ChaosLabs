@@ -121,6 +121,7 @@ export function ShopView({ object, design, world }: ShopFilter) {
                 product={p}
                 wide={wide}
                 eager={i < 4}
+                first={i === 0}
                 sizes={mat ? "(min-width: 64rem) 62vw, 100vw" : "(min-width: 64rem) 31vw, 50vw"}
               />
             </li>

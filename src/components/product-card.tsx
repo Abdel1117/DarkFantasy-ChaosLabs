@@ -9,6 +9,8 @@ type Props = {
   wide?: "span" | "alone" | "row";
   sizes: string;
   eager?: boolean;
+  /** The first photo on the page: fetched before the other images. */
+  first?: boolean;
   morph?: boolean;
   /** What the heading says. The other half goes underneath. */
   lead?: "design" | "object";
@@ -26,6 +28,7 @@ export function ProductCard({
   wide = "span",
   sizes,
   eager,
+  first,
   morph = true,
   lead = "design",
 }: Props) {
@@ -38,7 +41,8 @@ export function ProductCard({
       alt={product.alt}
       fill
       sizes={sizes}
-      loading={eager ? "eager" : "lazy"}
+      loading={eager || first ? "eager" : "lazy"}
+      fetchPriority={first ? "high" : undefined}
       className="object-cover"
     />
   );

@@ -76,7 +76,8 @@ export function Plates() {
               alt={t.plates.alt(d.depicts)}
               width={d.source.width}
               height={d.source.height}
-              sizes="(min-width: 40rem) 800px, 90vw"
+              // The height is fixed (24rem at most, 36rem on large screens), so the width follows the plate's shape.
+              sizes={`(min-width: 64rem) ${Math.ceil((576 * d.source.width) / d.source.height)}px, ${Math.ceil((384 * d.source.width) / d.source.height)}px`}
               className="h-[clamp(17rem,48vh,24rem)] lg:h-[clamp(20rem,62vh,36rem)] w-auto max-w-none bg-litmus"
             />
             <p className="mt-3 w-0 min-w-full leading-snug">

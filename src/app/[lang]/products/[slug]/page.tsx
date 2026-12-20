@@ -96,6 +96,8 @@ async function ProductDetail({ params }: Pick<Props, "params">) {
               src={product.closeUp}
               alt={product.closeUpAlt}
               fill
+              // A desk mat's close-up is on the first screen of large screens, right under the photo.
+              loading={mat ? "eager" : "lazy"}
               quality={85}
               sizes="(min-width: 64rem) 56vw, 92vw"
               className="object-cover"

@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
   headers: async () => [{ source: "/:path*", headers: security }],
   images: {
     formats: ["image/avif", "image/webp"],
+    // The defaults, plus 512: most engravings on the home page fall between 384 and 640.
+    imageSizes: [32, 48, 64, 96, 128, 256, 384, 512],
     qualities: [75, 85],
   },
   turbopack: {
