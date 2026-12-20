@@ -134,7 +134,8 @@ export function LitmusCanvas({ wide, tall }: Props) {
       const dpr = Math.min(devicePixelRatio || 1, 1.75);
       const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
       const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
-      if (canvas.width === w && canvas.height === h) return;
+      // Coming back to the page finds the canvas already sized, but with no fields yet.
+      if (fields.length && canvas.width === w && canvas.height === h) return;
       canvas.width = w;
       canvas.height = h;
       fields.forEach((f) => {
