@@ -42,6 +42,8 @@ the type check then shows what is missing.
 - Connect payments in `src/components/checkout-summary.tsx`. Checkout only shows a summary today.
 - Set `NEXT_PUBLIC_SITE_URL` to the shop's address. Share images, canonical links, `/sitemap.xml` and `/robots.txt`
   all use it, and point at `http://localhost:3000` without it.
+- Turn on HTTPS-only (Strict-Transport-Security) at the host. The other security headers are in `next.config.ts`:
+  if the checkout ever sends a form to a payment site, add that site to `form-action` there.
 - Fill in `src/lib/legal.ts`. Missing details show as "To be completed" on the legal pages.
 - Add shipping, returns, terms and a size guide.
 - Replace the product images with photos of the real, printed products.
