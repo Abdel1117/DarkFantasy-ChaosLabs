@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { getProduct } from "./catalog";
+import { priceOf } from "./catalog";
 
 export type BagLine = { slug: string; option: string; qty: number };
 type Removed = { line: BagLine; index: number };
@@ -27,7 +27,7 @@ function readStorage(): BagLine[] {
         Number.isInteger(l?.qty) &&
         l.qty > 0 &&
         l.qty <= MAX_QTY &&
-        Boolean(getProduct(l.slug)),
+        priceOf(l.slug) !== undefined,
     );
   } catch {
     return [];
@@ -112,4 +112,4 @@ export const bag = {
 
 export const countItems = (lines: BagLine[]) => lines.reduce((n, l) => n + l.qty, 0);
 export const subtotal = (lines: BagLine[]) =>
-  lines.reduce((n, l) => n + l.qty * (getProduct(l.slug)?.object.price ?? 0), 0);
+  lines.reduce((n, l) => n + l.qty * (priceOf(l.slug) ?? 0), 0);

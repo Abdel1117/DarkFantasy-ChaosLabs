@@ -2,16 +2,19 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { getDesign, getProduct, objects, shopHref, type ObjectId } from "@/lib/catalog";
+import type { Design, ObjectId } from "@/lib/catalog";
+import { useI18n } from "@/lib/i18n-client";
 
 type Current = ObjectId | "all" | null;
 
 const base =
   "relative flex min-h-11 items-center whitespace-nowrap px-1 text-[clamp(0.8125rem,3.85vw,0.9375rem)] transition-colors duration-150 sm:px-3";
 
-function Links({ current, design }: { current: Current; design?: ReturnType<typeof getDesign> }) {
+function Links({ current, design }: { current: Current; design?: Design }) {
+  const { t, catalog } = useI18n();
+  const { objects, shopHref } = catalog;
   const items: { id: ObjectId | "all"; label: string; href: string }[] = [
-    { id: "all", label: "All", href: shopHref({ design: design?.id }) },
+    { id: "all", label: t.nav.all, href: shopHref({ design: design?.id }) },
     ...objects.map((o) => ({
       id: o.id,
       label: o.plural,
@@ -43,15 +46,16 @@ function Links({ current, design }: { current: Current; design?: ReturnType<type
 }
 
 export function SiteNav() {
-  const path = usePathname();
+  const { getDesign, getObject, getProduct } = useI18n().catalog;
+  const [, , section, slug] = usePathname().split("/");
   const query = useSearchParams();
-  if (path === "/shop") {
-    const object = objects.find((o) => o.id === query.get("object"));
+  if (section === "shop") {
+    const object = getObject(query.get("object"));
     // Keep the chosen engraving while moving between objects.
     return <Links current={object?.id ?? "all"} design={getDesign(query.get("design"))} />;
   }
-  if (path.startsWith("/products/")) {
-    return <Links current={getProduct(path.split("/")[2])?.object.id ?? null} />;
+  if (section === "products") {
+    return <Links current={getProduct(slug)?.object.id ?? null} />;
   }
   return <Links current={null} />;
 }

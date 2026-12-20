@@ -3,16 +3,18 @@
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { designs } from "@/lib/catalog";
+import type { DesignId } from "@/lib/catalog";
+import { useI18n } from "@/lib/i18n-client";
 
 const button =
   "grid size-12 place-items-center border border-line transition-[background-color,transform,opacity] duration-150 ease-out hover:bg-litmus active:scale-[0.95] disabled:opacity-35 disabled:hover:bg-transparent";
 
-const ORDER = ["bad-company", "long-commute", "pool-party", "house-call", "overthinker", "jump-start"];
-const plates = ORDER.map((id) => designs.find((d) => d.id === id)!);
+const ORDER: DesignId[] = ["bad-company", "long-commute", "pool-party", "house-call", "overthinker", "jump-start"];
 
 /** The original engravings, oldest first, in a strip that scrolls sideways. */
 export function Plates() {
+  const { t, catalog } = useI18n();
+  const plates = ORDER.map((id) => catalog.getDesign(id)!);
   const strip = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
 
@@ -48,18 +50,15 @@ export function Plates() {
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-end justify-between gap-x-10 gap-y-6 px-4 sm:px-8">
         <div className="max-w-[46rem]">
           <h2 id="plates-title" className="text-title">
-            We did not make any of this up.
+            {t.plates.title}
           </h2>
-          <p className="mt-4 max-w-[58ch] text-lg">
-            Every print started as a real engraving or etching, made between the 1470s and 1804. Some were
-            meant to scare people. The others were meant to be science.
-          </p>
+          <p className="mt-4 max-w-[58ch] text-lg">{t.plates.text}</p>
         </div>
         <div className="hidden gap-2 sm:flex">
-          <button type="button" className={button} onClick={() => move(-1)} disabled={edge.start} aria-label="Earlier engravings">
+          <button type="button" className={button} onClick={() => move(-1)} disabled={edge.start} aria-label={t.plates.earlier}>
             <ArrowLeftIcon size={20} aria-hidden="true" />
           </button>
-          <button type="button" className={button} onClick={() => move(1)} disabled={edge.end} aria-label="Later engravings">
+          <button type="button" className={button} onClick={() => move(1)} disabled={edge.end} aria-label={t.plates.later}>
             <ArrowRightIcon size={20} aria-hidden="true" />
           </button>
         </div>
@@ -67,14 +66,14 @@ export function Plates() {
       <ul
         ref={strip}
         tabIndex={0}
-        aria-label="Original engravings"
+        aria-label={t.plates.label}
         className="no-bar mt-10 flex snap-x snap-proximity gap-5 overflow-x-auto overscroll-x-contain scroll-pl-4 px-4 pb-2 -outline-offset-2 sm:scroll-pl-8 sm:gap-8 sm:px-8 min-[1440px]:scroll-pl-[calc((100vw-1440px)/2+2rem)] min-[1440px]:px-[calc((100vw-1440px)/2+2rem)]"
       >
         {plates.map((d) => (
           <li key={d.id} className="flex shrink-0 snap-start flex-col">
             <Image
               src={`/plates/${d.id}.webp`}
-              alt={`Engraving of ${d.depicts}`}
+              alt={t.plates.alt(d.depicts)}
               width={d.source.width}
               height={d.source.height}
               sizes="(min-width: 40rem) 800px, 90vw"

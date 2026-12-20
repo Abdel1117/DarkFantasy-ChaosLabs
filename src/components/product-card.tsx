@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition } from "react";
-import { formatPrice, isWide, type Product } from "@/lib/catalog";
+import { isWide, type Product } from "@/lib/catalog";
 
 type Props = {
   product: Product;
@@ -43,7 +43,7 @@ export function ProductCard({
     />
   );
   return (
-    <Link href={`/products/${slug}`} prefetch className={`group block ${span}`}>
+    <Link href={product.href} prefetch className={`group block ${span}`}>
       <span
         data-reacts
         className={`relative block overflow-hidden bg-litmus ${mat ? frame[wide] : frame.square}`}
@@ -69,7 +69,7 @@ export function ProductCard({
         <span className="font-display text-name font-medium">
           {lead === "design" ? design.name : object.name}
         </span>
-        <span className="tabular-nums">{formatPrice(object.price)}</span>
+        <span className="tabular-nums">{product.price}</span>
       </span>
       <span className="block text-[0.9375rem] text-ash">
         {lead === "design" ? object.name : design.name}

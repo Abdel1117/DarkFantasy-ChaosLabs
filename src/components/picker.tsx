@@ -3,22 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import {
-  designs,
-  formatPrice,
-  objects,
-  productFor,
-  worlds,
-  type DesignId,
-  type ObjectId,
-  type World,
-} from "@/lib/catalog";
+import { worldIds, type DesignId, type ObjectId } from "@/lib/catalog";
+import { useI18n } from "@/lib/i18n-client";
 
 const ORDER: ObjectId[] = ["desk-mat", "t-shirt", "sweatshirt", "phone-case"];
-const tiles = ORDER.map((id) => objects.find((o) => o.id === id)!);
 
 /** Choose an engraving on the left, see it on all four objects on the right. */
 export function Picker() {
+  const { t, catalog } = useI18n();
+  const { designs, productFor, worlds } = catalog;
   const [{ now, before }, setPick] = useState<{ now: DesignId; before: DesignId | null }>({
     now: "long-commute",
     before: null,
@@ -28,11 +21,11 @@ export function Picker() {
   return (
     <div className="grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:items-start">
       <div className="lg:sticky lg:top-28">
-        <h2 className="text-title">Pick a nightmare. Pick what it goes on.</h2>
+        <h2 className="text-title">{t.picker.title}</h2>
         <fieldset className="mt-7">
-          <legend className="sr-only">Engraving</legend>
+          <legend className="sr-only">{t.picker.legend}</legend>
           <div className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-1 lg:gap-y-7">
-            {(Object.keys(worlds) as World[]).map((w) => (
+            {worldIds.map((w) => (
               <div key={w}>
                 <p className="text-[0.9375rem] text-ash">{worlds[w].name}</p>
                 {designs
@@ -69,15 +62,15 @@ export function Picker() {
       </div>
 
       <div className="grid grid-cols-3 gap-x-3 gap-y-6 sm:gap-x-5">
-        {tiles.map((o) => {
-          const p = productFor(now, o.id);
-          const old = before && productFor(before, o.id);
-          const mat = o.id === "desk-mat";
+        {ORDER.map((id) => {
+          const p = productFor(now, id);
+          const old = before && productFor(before, id);
+          const mat = id === "desk-mat";
           const sizes = mat ? "(min-width: 64rem) 58vw, 100vw" : "(min-width: 64rem) 20vw, 33vw";
           return (
             <Link
-              key={o.id}
-              href={`/products/${p.slug}`}
+              key={id}
+              href={p.href}
               prefetch
               className={`group block ${mat ? "col-span-3" : ""}`}
             >
@@ -96,9 +89,9 @@ export function Picker() {
               </span>
               <span className="mt-2.5 flex flex-col justify-between gap-x-3 sm:flex-row sm:items-baseline">
                 <span className="underline decoration-transparent underline-offset-[0.3em] transition-colors duration-150 group-hover:decoration-current">
-                  {o.name}
+                  {p.object.name}
                 </span>
-                <span className="tabular-nums text-ash">{formatPrice(o.price)}</span>
+                <span className="tabular-nums text-ash">{p.price}</span>
               </span>
             </Link>
           );

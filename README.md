@@ -10,7 +10,7 @@ npm run build    # production build
 ## Change what the shop sells
 
 Everything is in `src/lib/catalog.ts`: brand name, currency, prices, sizes, phone models, product names and
-descriptions. **All of it is sample data.**
+descriptions in both languages. **All of it is sample data.**
 
 Each design needs these images:
 
@@ -21,6 +21,21 @@ Each design needs these images:
 | `public/plates/{design}.webp` and `{design}-thumb.webp` | original artwork, any shape |
 
 `{object}` is `t-shirt`, `sweatshirt`, `phone-case` or `desk-mat`.
+
+## Languages
+
+The site is in English (`/en/...`) and French (`/fr/...`). An address without a language, like `/shop`, goes to the
+one the visitor picked with the switch, or else to the one their browser asks for (`src/proxy.ts`).
+
+| Text | Where |
+| --- | --- |
+| Products | `src/lib/catalog.ts` |
+| Buttons, headings, messages | `src/messages/en.ts` and `src/messages/fr.ts` |
+| Privacy policy, legal notice | `en.tsx` and `fr.tsx` in `src/app/[lang]/privacy` and `src/app/[lang]/legal` |
+
+In a Server Component, `const { t, catalog, path } = await getI18n()`. In a Client Component, `useI18n()` returns the
+same. Write links as `path("/shop")`, never `"/shop"`. To add a language, start with the list in `src/lib/lang.ts`:
+the type check then shows what is missing.
 
 ## Before going live
 

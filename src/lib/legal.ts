@@ -1,18 +1,21 @@
+import type { Text } from "./lang";
+
 /**
  * Who runs the shop and where it is hosted. The privacy policy and the legal notice both read from here.
  *
  * Anything left as null is printed on the site as "To be completed".
+ * Write a detail once if it reads the same in every language, or as { en: "30 days", fr: "30 jours" }.
  * Fill in every line before going live: French law requires them.
  */
-export type Fact = string | null;
+export type Fact = string | Text | null;
 
 /** Change this whenever the text of a legal page changes. */
-export const updated = { iso: "2026-12-20", label: "20 December 2026" };
+export const updated = "2026-12-20";
 
 export const publisher: Record<
-  "name" | "legalForm" | "address" | "registration" | "vat" | "email" | "phone" | "director",
+  "name" | "legalForm" | "address" | "registration" | "vat" | "phone" | "director",
   Fact
-> = {
+> & { email: string | null } = {
   /** Company name, or first and last name for a sole trader. */
   name: null,
   /** For example "Sole trader (EI)", or "SAS with a share capital of €1,000". */
@@ -32,7 +35,7 @@ export const host: Record<"name" | "address" | "phone" | "logRetention" | "dataL
   name: null,
   address: null,
   phone: null,
-  /** How long the host keeps its access logs, for example "30 days". */
+  /** How long the host keeps its access logs, for example { en: "30 days", fr: "30 jours" }. */
   logRetention: null,
   /** Country where the logs are stored. Outside the EU, also name the safeguard that covers the transfer. */
   dataLocation: null,

@@ -3,21 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import {
-  designs,
-  getDesign,
-  getObject,
-  getWorld,
-  products,
-  shopHref,
-  worlds,
-  type ShopFilter,
-  type World,
-} from "@/lib/catalog";
+import { getWorld, worldIds, type ShopFilter } from "@/lib/catalog";
+import { useI18n } from "@/lib/i18n-client";
 import { ProductCard } from "./product-card";
 
 /** All the filters live in the address bar, so a filtered view can be shared or bookmarked. */
 export function ShopBrowser() {
+  const { getDesign, getObject } = useI18n().catalog;
   const query = useSearchParams();
   const object = getObject(query.get("object"));
   const design = getDesign(query.get("design"));
@@ -26,6 +18,8 @@ export function ShopBrowser() {
 }
 
 export function ShopView({ object, design, world }: ShopFilter) {
+  const { t, catalog } = useI18n();
+  const { designs, getDesign, getObject, products, shopHref, worlds } = catalog;
   const shown = products.filter(
     (p) =>
       (!object || p.object.id === object) &&
@@ -33,21 +27,23 @@ export function ShopView({ object, design, world }: ShopFilter) {
       (!world || p.design.world === world),
   );
   const onlyMats = object === "desk-mat";
-  const what = object ? getObject(object)!.plural : "";
-  const which = design ? getDesign(design)!.name : world ? worlds[world].name : "";
-  const heading = which && what ? `${which} ${what === "T-shirts" ? what : what.toLowerCase()}` : which || what;
+  const heading = t.shop.heading({
+    object: getObject(object)?.plural,
+    design: getDesign(design)?.name,
+    world: world && worlds[world].name,
+  });
 
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-1">
-        <h1 className="text-title">{heading || "Everything"}</h1>
+        <h1 className="text-title">{heading || t.shop.everything}</h1>
         <p className="pb-1 text-ash" role="status">
-          {shown.length} {shown.length === 1 ? "thing" : "things"}
-          {which && (
+          {t.shop.count(shown.length)}
+          {(design || world) && (
             <>
               {", "}
               <Link href={shopHref({ object })} scroll={false} className="quiet-link inline-block py-2 text-bone">
-                clear filter
+                {t.shop.clear}
               </Link>
             </>
           )}
@@ -55,10 +51,10 @@ export function ShopView({ object, design, world }: ShopFilter) {
       </div>
 
       <nav
-        aria-label="Filter by engraving"
+        aria-label={t.shop.filter}
         className="no-bar -mx-4 mt-6 flex gap-6 overflow-x-auto px-4 py-1 sm:-mx-8 sm:px-8 lg:gap-12"
       >
-        {(Object.keys(worlds) as World[]).map((w) => {
+        {worldIds.map((w) => {
           const worldOn = world === w;
           return (
             <div key={w} className="shrink-0 lg:min-w-0 lg:flex-1">

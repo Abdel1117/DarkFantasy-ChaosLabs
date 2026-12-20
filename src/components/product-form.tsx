@@ -3,9 +3,12 @@
 import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react";
 import { useId, useRef, useState } from "react";
 import { bag } from "@/lib/bag";
-import { onlyOption, type ShopObject } from "@/lib/catalog";
+import { onlyOption, type ObjectId } from "@/lib/catalog";
+import { useI18n } from "@/lib/i18n-client";
 
-export function ProductForm({ slug, object }: { slug: string; object: ShopObject }) {
+export function ProductForm({ slug, objectId }: { slug: string; objectId: ObjectId }) {
+  const { t, catalog } = useI18n();
+  const object = catalog.getObject(objectId)!;
   const fixed = onlyOption(object);
   const [choice, setChoice] = useState<string | undefined>(fixed);
   const [missing, setMissing] = useState(false);
@@ -57,7 +60,7 @@ export function ProductForm({ slug, object }: { slug: string; object: ShopObject
               className="h-13 w-full appearance-none border border-line bg-pit pl-4 pr-12 text-base transition-colors duration-150 hover:border-ash aria-invalid:border-react-ink"
             >
               <option value="" disabled>
-                Choose your phone
+                {t.product.choosePhone}
               </option>
               {groups.map((g) => (
                 <optgroup key={g.label} label={g.label}>
@@ -109,10 +112,10 @@ export function ProductForm({ slug, object }: { slug: string; object: ShopObject
       <button type="submit" data-reacts data-reacted={added} className="strip mt-1 w-full text-lg">
         {added ? (
           <>
-            <CheckIcon size={20} weight="bold" aria-hidden="true" /> Added to your bag
+            <CheckIcon size={20} weight="bold" aria-hidden="true" /> {t.product.added}
           </>
         ) : (
-          "Add to bag"
+          t.product.add
         )}
       </button>
     </form>

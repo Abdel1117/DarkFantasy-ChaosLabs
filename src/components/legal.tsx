@@ -1,13 +1,17 @@
 import type { ReactNode } from "react";
+import { getI18n } from "@/lib/i18n-server";
+import { locales } from "@/lib/lang";
 import { updated, type Fact } from "@/lib/legal";
 
 /** Shared frame for the text-only legal pages. */
-export function LegalPage({ title, children }: { title: string; children: ReactNode }) {
+export async function LegalPage({ title, children }: { title: string; children: ReactNode }) {
+  const { lang, t } = await getI18n();
+  const date = new Intl.DateTimeFormat(locales[lang], { dateStyle: "long", timeZone: "UTC" });
   return (
     <div className="mx-auto max-w-[46rem] px-4 pt-10 sm:px-8 lg:pt-16">
       <h1 className="text-title">{title}</h1>
       <p className="mt-3 text-[0.9375rem] text-ash">
-        Last updated <time dateTime={updated.iso}>{updated.label}</time>
+        {t.legal.updated} <time dateTime={updated}>{date.format(new Date(updated))}</time>
       </p>
       {children}
     </div>
@@ -26,11 +30,13 @@ export function LegalSection({ id, title, children }: { id: string; title: strin
 }
 
 /** A detail from src/lib/legal.ts, or a visible reminder that it is still missing. */
-export function Known({ value }: { value: Fact }) {
-  return value ?? <span className="bg-litmus px-1.5">To be completed</span>;
+export async function Known({ value }: { value: Fact }) {
+  const { lang, t } = await getI18n();
+  if (!value) return <span className="bg-litmus px-1.5">{t.legal.missing}</span>;
+  return typeof value === "string" ? value : value[lang];
 }
 
-export function Email({ value }: { value: Fact }) {
+export function Email({ value }: { value: string | null }) {
   if (!value) return <Known value={value} />;
   return (
     <a href={`mailto:${value}`} className="quiet-link">

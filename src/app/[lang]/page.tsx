@@ -1,15 +1,18 @@
+import type { Metadata } from "next";
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { LitmusCanvas } from "@/components/litmus-canvas";
 import { Picker } from "@/components/picker";
 import { Plates } from "@/components/plates";
-import { shopHref, worlds } from "@/lib/catalog";
+import { alternates, getI18n } from "@/lib/i18n-server";
 
-const HERO_ALT =
-  "A black T-shirt with a plague doctor, a bone-white sweatshirt covered in demons, a skeleton phone case and a desk mat showing an early electrical experiment, laid out on blue paper";
+export async function generateMetadata(): Promise<Metadata> {
+  const { lang } = await getI18n();
+  return { alternates: alternates(lang, "/") };
+}
 
-function HeroPhoto() {
-  const common = { alt: HERO_ALT, sizes: "100vw", quality: 85, fetchPriority: "high" as const };
+function HeroPhoto({ alt: description }: { alt: string }) {
+  const common = { alt: description, sizes: "100vw", quality: 85, fetchPriority: "high" as const };
   const wide = getImageProps({ ...common, src: "/hero/hero-blue.webp", width: 2880, height: 1620 }).props;
   const { srcSet, alt, ...tall } = getImageProps({
     ...common,
@@ -31,7 +34,9 @@ function HeroPhoto() {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const { t, catalog } = await getI18n();
+  const { shopHref, worlds } = catalog;
   return (
     <>
       <section
@@ -42,19 +47,16 @@ export default function Home() {
         <div className="relative z-copy mx-auto w-full max-w-[1440px] px-4 pb-8 pt-8 sm:px-8 lg:py-0">
           <div className="max-w-[36rem] lg:max-w-[min(42vw,38rem)]">
             <h1 id="hero-title" className="text-display">
-              Wear the experiment that went wrong.
+              {t.home.title}
             </h1>
-            <p className="mt-5 max-w-[42ch] text-lg lg:text-xl lg:leading-normal">
-              T-shirts, sweatshirts, phone cases and desk mats, printed with real engravings of monsters and
-              terrible science.
-            </p>
-            <Link href="/shop" data-reacts className="strip mt-8 px-8 text-lg">
-              Shop everything
+            <p className="mt-5 max-w-[42ch] text-lg lg:text-xl lg:leading-normal">{t.home.intro}</p>
+            <Link href={shopHref()} data-reacts className="strip mt-8 px-8 text-lg">
+              {t.common.shopAll}
             </Link>
           </div>
         </div>
         <div className="relative aspect-[4/5] overflow-hidden bg-litmus sm:aspect-[5/4] lg:absolute lg:inset-0 lg:aspect-auto">
-          <HeroPhoto />
+          <HeroPhoto alt={t.home.heroAlt} />
           <LitmusCanvas wide="/hero/hero-red.webp" tall="/hero/hero-tall-red.webp" />
         </div>
       </section>
@@ -64,14 +66,14 @@ export default function Home() {
       </section>
 
       <section
-        aria-label="Two collections"
+        aria-label={t.home.collections}
         className="mx-auto mt-28 grid max-w-[1440px] gap-x-8 gap-y-14 px-4 sm:px-8 lg:mt-40 lg:grid-cols-12"
       >
         <Link href={shopHref({ world: "fantasy" })} className="group block lg:col-span-7">
           <span className="relative block aspect-[5/4] overflow-hidden bg-litmus">
             <Image
               src="/products/long-commute-t-shirt-close.webp"
-              alt="Close view of a black T-shirt printed with Dürer’s knight, Death and the Devil"
+              alt={t.home.fantasyAlt}
               fill
               sizes="(min-width: 64rem) 58vw, 100vw"
               className="object-cover"
@@ -79,13 +81,13 @@ export default function Home() {
           </span>
           <h2 className="mt-5 text-title">{worlds.fantasy.name}</h2>
           <p className="mt-2 max-w-[44ch] text-lg">{worlds.fantasy.line}</p>
-          <span className="quiet-link mt-3 inline-block py-2 font-semibold">Shop dark fantasy</span>
+          <span className="quiet-link mt-3 inline-block py-2 font-semibold">{t.home.fantasyLink}</span>
         </Link>
         <Link href={shopHref({ world: "science" })} className="group block lg:col-span-5 lg:mt-44">
           <span className="relative block aspect-square overflow-hidden bg-litmus">
             <Image
               src="/products/overthinker-sweatshirt-close.webp"
-              alt="Close view of a black sweatshirt printed with a skeleton resting its hand on a skull"
+              alt={t.home.scienceAlt}
               fill
               sizes="(min-width: 64rem) 42vw, 100vw"
               className="object-cover"
@@ -93,7 +95,7 @@ export default function Home() {
           </span>
           <h2 className="mt-5 text-title">{worlds.science.name}</h2>
           <p className="mt-2 max-w-[44ch] text-lg">{worlds.science.line}</p>
-          <span className="quiet-link mt-3 inline-block py-2 font-semibold">Shop crazy science</span>
+          <span className="quiet-link mt-3 inline-block py-2 font-semibold">{t.home.scienceLink}</span>
         </Link>
       </section>
 

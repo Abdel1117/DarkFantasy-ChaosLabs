@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ShopBrowser, ShopView } from "@/components/shop-browser";
+import { alternates, getI18n } from "@/lib/i18n-server";
 
-export const metadata: Metadata = {
-  title: "Shop everything",
-  description: "Six engravings, each on a T-shirt, a sweatshirt, a phone case and a desk mat.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { lang, t } = await getI18n();
+  return { title: t.shop.title, description: t.shop.description, alternates: alternates(lang, "/shop") };
+}
 
 export default function ShopPage() {
   return (
