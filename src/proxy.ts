@@ -32,6 +32,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except Next's own files and the images in /public.
-  matcher: "/((?!_next/|.*\\.(?:webp|png|jpg)$).*)",
+  // Pages only: not Next's own files, nor files such as images, robots.txt or sitemap.xml.
+  matcher: "/((?!_next/|.*\\.\\w+$).*)",
 };

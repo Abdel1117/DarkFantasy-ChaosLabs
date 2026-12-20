@@ -10,6 +10,7 @@ import { brand } from "@/lib/catalog";
 import { LangProvider } from "@/lib/i18n-client";
 import { getI18n } from "@/lib/i18n-server";
 import { langs, locales } from "@/lib/lang";
+import { siteUrl } from "@/lib/site";
 import "../globals.css";
 
 const grenze = Grenze_Gotisch({ variable: "--font-grenze", subsets: ["latin"] });
@@ -21,7 +22,7 @@ export const generateStaticParams = () => langs.map((lang) => ({ lang }));
 export async function generateMetadata(): Promise<Metadata> {
   const { lang, t } = await getI18n();
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+    metadataBase: siteUrl,
     title: { default: t.meta.title, template: `%s | ${brand.name}` },
     description: t.meta.description,
     openGraph: {
