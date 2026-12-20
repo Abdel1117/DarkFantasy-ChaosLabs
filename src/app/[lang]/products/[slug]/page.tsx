@@ -73,9 +73,11 @@ async function ProductDetail({ params }: Pick<Props, "params">) {
     <>
       <div className={layout}>
         <div
-          className="no-bar flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain lg:grid lg:snap-none lg:gap-5 lg:overflow-visible"
+          className="no-bar flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain -outline-offset-2 lg:grid lg:snap-none lg:gap-5 lg:overflow-visible"
           role="group"
           aria-label={t.product.photos}
+          // On phones the photos scroll sideways, and the keyboard has to be able to scroll them too.
+          tabIndex={0}
         >
           <div className={`${shot} aspect-square ${mat ? "lg:aspect-[2.08/1]" : ""}`}>
             <ViewTransition name={`photo-${slug}`} share="photo" default="none">

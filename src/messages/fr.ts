@@ -79,7 +79,7 @@ export const fr: Messages = {
   },
   bag: {
     name: "Panier",
-    open: (n) => (n === 0 ? "Ouvrir le panier, vide" : `Ouvrir le panier, ${items(n)}`),
+    open: (n) => (n === 0 ? "Panier, vide" : `Panier, ${items(n)}`),
     title: "Votre panier",
     close: "Fermer le panier",
     empty: "Rien ici pour l’instant.",

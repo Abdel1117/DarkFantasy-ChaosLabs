@@ -79,7 +79,8 @@ export const en = {
   },
   bag: {
     name: "Bag",
-    open: (n: number) => (n === 0 ? "Open bag, empty" : `Open bag, ${items(n)}`),
+    // Starts with the word on screen, so voice control users can say "click Bag".
+    open: (n: number) => (n === 0 ? "Bag, empty" : `Bag, ${items(n)}`),
     title: "Your bag",
     close: "Close bag",
     empty: "Nothing in here yet.",
