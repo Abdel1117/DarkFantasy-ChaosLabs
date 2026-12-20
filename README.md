@@ -26,7 +26,8 @@ Each design needs these images:
 
 - Connect payments in `src/components/checkout-summary.tsx`. Checkout only shows a summary today.
 - Set `NEXT_PUBLIC_SITE_URL` so share images use the right address.
-- Add shipping, returns, privacy, terms and a size guide.
+- Fill in `src/lib/legal.ts`. Missing details show as "To be completed" on the legal pages.
+- Add shipping, returns, terms and a size guide.
 - Replace the product images with photos of the real, printed products.
 
 ## The design rule

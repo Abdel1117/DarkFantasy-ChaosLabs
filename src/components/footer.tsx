@@ -42,6 +42,15 @@ export function Footer() {
             </li>
           </ul>
         </nav>
+        <nav aria-label="Legal" className="col-span-full border-t border-line pt-4">
+          <ul className="flex flex-wrap gap-x-8 text-[0.9375rem]">
+            <li>
+              <Link href="/privacy" className={link}>
+                Privacy policy
+              </Link>
+            </li>
+          </ul>
+        </nav>
       </div>
     </footer>
   );
