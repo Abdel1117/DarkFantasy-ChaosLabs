@@ -9,14 +9,29 @@ export type Fact = string | null;
 /** Change this whenever the text of a legal page changes. */
 export const updated = { iso: "2026-12-20", label: "20 December 2026" };
 
-export const publisher: Record<"name" | "address" | "email", Fact> = {
+export const publisher: Record<
+  "name" | "legalForm" | "address" | "registration" | "vat" | "email" | "phone" | "director",
+  Fact
+> = {
   /** Company name, or first and last name for a sole trader. */
   name: null,
+  /** For example "Sole trader (EI)", or "SAS with a share capital of €1,000". */
+  legalForm: null,
   address: null,
+  /** SIREN number, with the RCS city if the business is registered there. */
+  registration: null,
+  /** EU VAT number, or a line saying that VAT does not apply. */
+  vat: null,
   email: null,
+  phone: null,
+  /** The person answerable for what the site publishes. Usually the owner. */
+  director: null,
 };
 
-export const host: Record<"logRetention" | "dataLocation", Fact> = {
+export const host: Record<"name" | "address" | "phone" | "logRetention" | "dataLocation", Fact> = {
+  name: null,
+  address: null,
+  phone: null,
   /** How long the host keeps its access logs, for example "30 days". */
   logRetention: null,
   /** Country where the logs are stored. Outside the EU, also name the safeguard that covers the transfer. */

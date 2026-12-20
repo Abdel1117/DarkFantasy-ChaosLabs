@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Email, Facts, Known, LegalPage, LegalSection } from "@/components/legal";
 import { brand } from "@/lib/catalog";
 import { host, publisher } from "@/lib/legal";
@@ -17,7 +18,13 @@ export default function PrivacyPage() {
       </p>
 
       <LegalSection id="controller" title="Who is responsible">
-        <p>The publisher of this site decides how your data is used.</p>
+        <p>
+          The publisher of this site decides how your data is used. Its full details are in the{" "}
+          <Link href="/legal" className="quiet-link">
+            legal notice
+          </Link>
+          .
+        </p>
         <Facts
           rows={[
             ["Name", <Known key="name" value={publisher.name} />],
