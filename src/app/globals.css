@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+/*
+  The one rule behind this design: acid turns blue litmus red.
+  The page is Prussian blue. Bone is ink and paper. Red never appears at rest,
+  it only shows on things that have been touched or chosen.
+
+  Locked to dark: people browse this on a phone, at night, in bed, and the blue is the brand.
+  Corners are square everywhere, like cut paper.
+*/
+@theme {
+  --color-pit: oklch(0.258 0.052 247);
+  --color-deep: oklch(0.308 0.06 247);
+  --color-litmus: oklch(0.39 0.07 248);
+  --color-line: oklch(0.565 0.06 245);
+  --color-bone: oklch(0.915 0.02 92);
+  --color-ash: oklch(0.79 0.03 232);
+  --color-react: oklch(0.5 0.172 30);
+  --color-react-edge: oklch(0.63 0.2 31);
+  --color-react-ink: oklch(0.74 0.142 34);
+
+  --font-display: var(--font-grenze), "Palatino Linotype", serif;
+  --font-sans: var(--font-host), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.875rem, 1.6rem + 4.4vw, 5.75rem);
+  --text-display--line-height: 0.98;
+  --text-title: clamp(2.25rem, 1.5rem + 2.6vw, 4rem);
+  --text-title--line-height: 1;
+  --text-name: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  --text-name--line-height: 1.1;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Layers, lowest to highest. Dialogs use the browser's top layer. */
+  --z-index-canvas: 1;
+  --z-index-copy: 2;
+  --z-index-header: 10;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-pit);
+    scroll-padding-top: 8rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-pit);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  select,
+  summary,
+  label {
+    cursor: pointer;
+  }
+  button,
+  a,
+  label {
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-bone);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-react);
+    color: var(--color-bone);
+  }
+}
+
+@layer components {
+  /* A strip of paper that turns red from the exact point you touch it.
+     PointerReaction sets --x and --y on anything with data-reacts. */
+  .strip {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--color-bone);
+    color: var(--color-pit);
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      color 160ms ease,
+      transform 160ms var(--ease-out);
+  }
+  .strip::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-react);
+    clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+    transition: clip-path 280ms var(--ease-out);
+  }
+  .strip:active {
+    transform: scale(0.97);
+  }
+  .strip:focus-visible,
+  .strip[data-reacted="true"] {
+    color: var(--color-bone);
+  }
+  .strip:focus-visible::before,
+  .strip[data-reacted="true"]::before {
+    clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+  }
+  .strip:focus-visible::before {
+    transition: none;
+  }
+
+  /* Same reaction, revealing a second photograph. */
+  .reveal {
+    clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+    transition: clip-path 420ms var(--ease-out);
+  }
+
+  .quiet-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition: color 160ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .strip:hover {
+      color: var(--color-bone);
+    }
+    .strip:hover::before {
+      clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+    }
+    .group:hover .reveal {
+      clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+    }
+    .quiet-link:hover {
+      color: var(--color-react-ink);
+    }
+  }
+  .group:focus-visible .reveal {
+    clip-path: circle(150% at 50% 50%);
+    transition: none;
+  }
+
+  /* New picture floods in over the old one when a design is picked. */
+  .flood {
+    animation: flood 520ms var(--ease-out) both;
+  }
+  @keyframes flood {
+    from {
+      clip-path: circle(0 at 0% 50%);
+    }
+    to {
+      clip-path: circle(150% at 0% 50%);
+    }
+  }
+
+  .drawer {
+    transform: translateX(100%);
+    transition:
+      transform 220ms var(--ease-drawer),
+      overlay 220ms allow-discrete,
+      display 220ms allow-discrete;
+  }
+  .drawer[open] {
+    transform: none;
+    transition-duration: 320ms;
+  }
+  .drawer::backdrop {
+    background: oklch(0.14 0.035 246 / 0);
+    transition:
+      background-color 220ms ease,
+      overlay 220ms allow-discrete,
+      display 220ms allow-discrete;
+  }
+  .drawer[open]::backdrop {
+    background: oklch(0.14 0.035 246 / 0.72);
+  }
+  @starting-style {
+    .drawer[open] {
+      transform: translateX(100%);
+    }
+    .drawer[open]::backdrop {
+      background: oklch(0.14 0.035 246 / 0);
+    }
+  }
+
+  .no-bar {
+    scrollbar-width: none;
+  }
+  .no-bar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Thumbnail grows into the product photo. */
+::view-transition-group(.photo) {
+  animation-duration: 340ms;
+  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip,
+  .strip::before,
+  .reveal,
+  .drawer,
+  .drawer[open] {
+    transition-property: color, background-color, opacity, overlay, display;
+  }
+  .strip:active {
+    transform: none;
+  }
+  .flood {
+    animation: fade 200ms ease both;
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

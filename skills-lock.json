@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "design-taste": {
+      "commit": "3218793173ba67d88840296a45b0aec189d0a224",
+      "computedHash": "b4e39b56cd011296772862c5fd709d1c77702447398796c784920455c5509894",
+      "skillPath": "SKILL.md",
+      "source": "h3nryprod01/design-taste",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

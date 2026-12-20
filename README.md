@@ -1,0 +1,40 @@
+# Blue Vitriol
+
+Storefront for a dark fantasy and crazy science merch brand. Next.js 16, Tailwind 4.
+
+```bash
+npm run dev      # http://localhost:3000
+npm run build    # production build
+```
+
+## Change what the shop sells
+
+Everything is in `src/lib/catalog.ts`: brand name, currency, prices, sizes, phone models, product names and
+descriptions. **All of it is sample data.**
+
+Each design needs these images:
+
+| File | Size |
+| --- | --- |
+| `public/products/{design}-{object}.webp` | 1400 × 1400 (desk mats 2000 × 960) |
+| `public/products/{design}-{object}-close.webp` | 1400 × 1400 |
+| `public/plates/{design}.webp` and `{design}-thumb.webp` | original artwork, any shape |
+
+`{object}` is `t-shirt`, `sweatshirt`, `phone-case` or `desk-mat`.
+
+## Before going live
+
+- Connect payments in `src/components/checkout-summary.tsx`. Checkout only shows a summary today.
+- Set `NEXT_PUBLIC_SITE_URL` so share images use the right address.
+- Add shipping, returns, privacy, terms and a size guide.
+- Replace the product images with photos of the real, printed products.
+
+## The design rule
+
+Acid turns blue litmus red. The site is blue, and red only appears on things that have been touched or chosen.
+Colours and type are set at the top of `src/app/globals.css`.
+
+## Artwork
+
+The six engravings are public domain or CC0 scans from the Wellcome Collection and the Cleveland Museum of Art.
+Sources are listed per design in `src/lib/catalog.ts`.
