@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { brand, objects, shopHref, worlds, type World } from "@/lib/catalog";
+import { CookieSettingsButton } from "./consent-banner";
 
 const link = "quiet-link inline-flex min-h-11 items-center decoration-transparent hover:decoration-current";
 
@@ -53,6 +54,9 @@ export function Footer() {
               <Link href="/legal" className={link}>
                 Legal notice
               </Link>
+            </li>
+            <li>
+              <CookieSettingsButton className={link}>Cookie settings</CookieSettingsButton>
             </li>
           </ul>
         </nav>

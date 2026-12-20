@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Grenze_Gotisch, Host_Grotesk } from "next/font/google";
 import { Suspense } from "react";
 import { BagDrawer } from "@/components/bag-drawer";
+import { ConsentBanner } from "@/components/consent-banner";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { PointerReaction } from "@/components/pointer-reaction";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <ConsentBanner />
         <Suspense fallback={null}>
           <BagDrawer />
         </Suspense>

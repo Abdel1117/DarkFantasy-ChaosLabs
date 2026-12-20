@@ -45,6 +45,10 @@
     scroll-padding-top: 8rem;
     -webkit-text-size-adjust: 100%;
   }
+  /* Keeps whatever has focus clear of the cookie banner. */
+  html:has(.consent) {
+    scroll-padding-bottom: 14rem;
+  }
   body {
     background: var(--color-pit);
     color: var(--color-bone);
@@ -203,6 +207,15 @@
     }
   }
 
+  .consent {
+    transition: transform 320ms var(--ease-drawer);
+  }
+  @starting-style {
+    .consent {
+      transform: translateY(100%);
+    }
+  }
+
   .no-bar {
     scrollbar-width: none;
   }
@@ -222,7 +235,8 @@
   .strip::before,
   .reveal,
   .drawer,
-  .drawer[open] {
+  .drawer[open],
+  .consent {
     transition-property: color, background-color, opacity, overlay, display;
   }
   .strip:active {

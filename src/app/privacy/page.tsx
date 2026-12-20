@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/consent-banner";
 import { Email, Facts, Known, LegalPage, LegalSection } from "@/components/legal";
 import { brand } from "@/lib/catalog";
 import { host, publisher } from "@/lib/legal";
@@ -41,12 +42,26 @@ export default function PrivacyPage() {
               "Your bag",
               "The products, sizes or phone models and quantities you picked. Kept until you empty your bag or clear your browser data.",
             ],
+            [
+              "Your cookie answer",
+              "Whether you accepted or refused audience measurement, and when. Kept for six months, then we ask again.",
+            ],
           ]}
         />
         <p>
-          This sits in your browser’s local storage and is never sent to us. The bag cannot work without it, so it
-          does not need your consent.
+          Both sit in your browser’s local storage and are never sent to us. The site needs them to remember
+          your bag and your answer, so they do not need your consent.
         </p>
+      </LegalSection>
+
+      <LegalSection id="cookies" title="Cookies and audience measurement">
+        <p>
+          This site sets no cookies today, and no audience measurement tool is installed. If we add one, we will
+          name it here and ask you again first. It will only run if you accept.
+        </p>
+        <CookieSettingsButton className="quiet-link min-h-11 font-semibold">
+          Change your cookie answer
+        </CookieSettingsButton>
       </LegalSection>
 
       <LegalSection id="server" title="What our host records">

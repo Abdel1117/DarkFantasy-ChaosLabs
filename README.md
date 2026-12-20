@@ -30,6 +30,11 @@ Each design needs these images:
 - Add shipping, returns, terms and a size guide.
 - Replace the product images with photos of the real, printed products.
 
+## Cookies
+
+The banner in `src/components/consent-banner.tsx` asks about audience measurement on every page. Nothing measures
+visits yet. Before adding a tool, read the note at the top of `src/lib/consent.ts`.
+
 ## The design rule
 
 Acid turns blue litmus red. The site is blue, and red only appears on things that have been touched or chosen.
